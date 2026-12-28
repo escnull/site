@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sami Ali | Computer Science, Machine Learning and Simulation</title>
+<meta name="description" content="Sami Ali, Computer Science student at York University in Toronto. I build simulations and AI systems, then test whether they hold up."/>
+<!--CANONICAL-->
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Sami Ali | Computer Science, Machine Learning and Simulation"/>
+<meta property="og:description" content="I build simulations and AI systems, then test whether they hold up."/>
+<meta property="og:image" content="__SITE__/img/og.png"/>
+<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#FFFFFF"/>
+<link rel="icon" href="favicon.ico" sizes="48x48"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<link rel="manifest" href="site.webmanifest"/>
+<link rel="preload" href="fonts/rock-salt.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin/>
+<script>document.documentElement.classList.add('js','deck');addEventListener('load',function(){if(!document.documentElement.classList.contains('ready'))document.documentElement.classList.remove('deck')})</script>
+<style>
+@font-face{font-family:RockSalt;src:url(fonts/rock-salt.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bricolage;src:url(fonts/bricolage-800.woff2) format("woff2");font-weight:700 800;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:JBMono;src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--ink:#0A1440;--mute:#4A5275;--blue:#1D3FE0;--coral:#FF6A4D;--aqua:#7DE8E0;--card:#F4F6FF;--line:#E3E7F5;
+--sh:0 1px 2px rgba(10,20,64,.06),0 8px 26px rgba(10,20,64,.08);--sh2:0 2px 4px rgba(10,20,64,.08),0 16px 40px rgba(10,20,64,.14);
+--hand:RockSalt,"Segoe Print","Bradley Hand",cursive;--head:Bricolage,"Arial Black",system-ui,sans-serif;--body:Instrument,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:JBMono,ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{background:#FFFFFF;scroll-behavior:smooth}
+body{font:17px/1.5 var(--body);color:var(--ink);background:#FFFFFF;-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:inherit}button{font:inherit;color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(38px,4.6vw,60px);margin-bottom:20px}
+.mono{font-family:var(--mono);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15.5px var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background-color .15s,color .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.main{background:var(--ink);color:#FFFFFF}.btn.main:hover{background:var(--blue)}
+.btn.line{background:#FFFFFF;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.line:hover{background:var(--ink);color:#FFFFFF}
+.btn.sm{min-height:40px;padding:0 15px;font-size:14.5px}
+.btn svg{width:18px;height:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .8s}
+#scene.on{opacity:1}
+html.gl .still{opacity:0}
+.still{transition:opacity .6s}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html:not(.deck) header{position:sticky}
+header .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;height:66px;padding:0 clamp(16px,3.5vw,44px)}
+.lead{justify-self:start;display:flex;align-items:center;gap:4px}
+.logo{display:flex;margin-right:8px;align-items:center;gap:10px;text-decoration:none;font:400 17px var(--hand)}
+.logo img{width:30px;height:30px;border-radius:8px}
+.menu{display:flex;gap:2px;background:var(--card);padding:5px;border-radius:999px;list-style:none}
+.menu a{display:block;padding:8px 15px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--mute);text-decoration:none;transition:background .2s,color .2s}
+.menu a:hover{color:var(--ink)}
+.menu a[aria-current="true"]{background:var(--ink);color:#FFFFFF}
+.ext{justify-self:end;display:flex;align-items:center;gap:4px}
+.ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:var(--ink)}
+.ico:hover{background:var(--card)}
+.ico svg{width:21px;height:21px}
+@media(max-width:960px){header .in{grid-template-columns:auto 1fr;height:auto;padding-top:10px;padding-bottom:8px;row-gap:8px}.ext{grid-column:2;grid-row:1}.menu{grid-column:1/-1;grid-row:2;overflow-x:auto;scrollbar-width:none;justify-self:stretch}.menu li{flex:none}}
+@media(max-width:560px){.menu{justify-content:space-between}.menu a{padding:7px 10px;font-size:14px}}
+@media(max-width:400px){.ext .btn{padding:0 12px}.menu a{padding:7px 8px;font-size:13.5px}}
+</style>
+<header><div class="in">
+  <div class="lead"><a class="logo" href="#home" data-go="0"><img src="favicon.svg" alt="" width="30" height="30"/>Sami Ali</a>
+    <a class="ico" href="https://github.com/escnull" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a class="ico" href="https://www.linkedin.com/in/samialican/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+  </div>
+  <nav aria-label="Sections"><ul class="menu" id="menu">
+    <li><a href="#home" data-go="0">Home</a></li><li><a href="#projects" data-go="1">Projects</a></li><li><a href="#skills" data-go="2">Skills</a></li><li><a href="#about" data-go="3">About</a></li></ul></nav>
+  <div class="ext">
+    <a class="btn main sm" href="mailto:samiali_24@outlook.com">Email</a>
+  </div>
+</div></header>
+
+<style>
+.slide{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,4vw,56px);align-items:center;padding:96px clamp(16px,3.5vw,44px) 96px;max-width:1360px;margin:0 auto}
+.stage{position:relative;height:100%;min-height:320px;display:grid;place-items:center}
+html.deck .deck{position:fixed;inset:0;z-index:2}
+html.deck .slide{position:absolute;inset:0;max-width:none;padding-left:max(clamp(16px,3.5vw,44px),calc((100vw - 1360px)/2 + 44px));padding-right:max(clamp(16px,3.5vw,44px),calc((100vw - 1360px)/2 + 44px));opacity:0;visibility:hidden;transform:translateX(36px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s .7s}
+html.deck .slide.prev{transform:translateX(-36px)}
+html.deck .slide.on,html.deck:not(.ready) #home{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease .1s,transform .75s cubic-bezier(.2,.8,.2,1) .06s,visibility 0s}
+.col{max-height:100%}
+@media(max-width:860px){
+  .slide{grid-template-columns:1fr;align-items:start;align-content:start;padding:118px 16px 84px;gap:8px}
+  html.deck .slide{overflow-y:auto;overscroll-behavior:contain}
+  .stage{order:-1;height:20vh;min-height:110px;max-height:170px}
+}
+</style>
+<main class="deck" id="deck">
+
+<style>
+#home{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto auto;align-content:center;row-gap:clamp(14px,2.4vh,30px)}
+.intro{align-self:end}
+.name{font:400 clamp(56px,7vw,112px)/1.25 var(--hand);margin:0;letter-spacing:0}
+.place{display:flex;align-items:center;gap:6px;font:600 17px var(--body);margin-top:2px}
+.place svg{width:22px;height:22px}
+.what{font-family:var(--mono);font-size:15px;color:var(--mute);margin-top:10px}
+#home .stage{grid-row:1;grid-column:2;min-height:0;height:clamp(200px,34vh,340px)}
+.showcase{grid-column:1/-1}
+.seeall{display:inline-flex;align-items:baseline;gap:12px;font:800 clamp(34px,4vw,56px)/1 var(--head);letter-spacing:-.04em;text-decoration:none;margin-bottom:16px;border-bottom:4px solid transparent;transition:border-color .2s}
+.seeall span{color:var(--coral);transition:transform .2s}
+.seeall:hover{border-bottom-color:var(--ink)}.seeall:hover span{transform:translateX(6px)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.tile{display:block;text-decoration:none;color:inherit;border-radius:16px}
+.frame{position:relative;display:block;aspect-ratio:16/10;border-radius:0;overflow:hidden;background:#0A1440;box-shadow:0 0 0 4px var(--pc),var(--sh);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.tile:hover .frame,.tile:focus-visible .frame{transform:translateY(-4px);box-shadow:0 0 0 4px var(--pc),var(--sh2)}
+.frame>img,.frame>svg,.frame>canvas,.demo>img,.demo>svg,.demo>canvas{position:absolute;inset:0;width:100%;height:100%}
+.frame>img,.demo>img{object-fit:cover}
+.tile b{display:block;font:800 clamp(17px,1.5vw,21px) var(--head);letter-spacing:-.02em;margin:12px 2px 0}
+.tile em{display:block;font-style:normal;font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:2px 2px 0}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(max-width:860px){#home{grid-template-columns:1fr;align-content:start}#home .stage{grid-column:1;height:20vh}.intro{align-self:start}.tiles{grid-template-columns:1fr;gap:26px}.name{font-size:clamp(48px,13vw,64px)}}
+</style>
+<section class="slide" id="home" data-shape="coder" aria-label="Home">
+  <div class="intro">
+    <h1 class="name">Sami Ali</h1>
+    <p class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF6A4D" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Toronto</p>
+    <p class="what">Computer Science · AI &amp; Machine Learning</p>
+  </div>
+  <div class="stage"><img class="still" src="img/coder-still.webp" srcset="img/coder-still-sm.webp 360w, img/coder-still.webp 720w" sizes="(max-width:860px) 170px, 40vw" fetchpriority="high" width="900" height="900" alt="Particle drawing of a person coding at a laptop" decoding="async"/></div>
+  <div class="showcase">
+    <a class="seeall" href="#projects" data-go="1">See projects <span aria-hidden="true">→</span></a>
+    <div class="tiles"><a class="tile" href="#evac-sim" data-proj="0" data-shape="crowd"><span class="frame" style="--pc:var(--coral)"><img src="img/evac-cover.webp" srcset="img/evac-cover-sm.webp 334w, img/evac-cover.webp 667w" sizes="(max-width:860px) 30vw, 13vw" width="667" height="500" alt="EVAC SIM: 3D office floor, people moving through doorways to the green exits"/><canvas class="flow" aria-hidden="true"></canvas></span><b>EVAC SIM</b><em>25 tests</em></a><a class="tile" href="#investigation-game" data-proj="1" data-shape="agent"><span class="frame" style="--pc:var(--aqua)"><svg class="board" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" data-role="img" aria-label="Typed text goes to an LLM agent, then a rules gate. One action passes to the game state, another is rejected and sent back.">
+<defs><pattern id="dotgb" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#2A3A80"/></pattern>
+<marker id="ahb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#C9D4FF"/></marker></defs>
+<rect width="400" height="300" fill="#0A1440"/><rect width="400" height="300" fill="url(#dotgb)"/>
+<g font-family="JetBrains Mono,monospace" style="color:#0A1440">
+<rect x="16" y="22" width="178" height="62" rx="8" fill="#F4F6FF"/><circle cx="30" cy="22" r="4" fill="#FF6A4D"/>
+<text x="28" y="42" font-size="10" fill="#3F4A7A" style="color:#3F4A7A">player types</text>
+<text x="28" y="60" font-size="12" fill="#0A1440" style="color:#0A1440">search the desk,</text><text x="28" y="75" font-size="12" fill="#0A1440" style="color:#0A1440">then talk to the cook</text>
+<rect x="276" y="30" width="110" height="58" rx="8" fill="none" stroke="#7DE8E0" stroke-width="2"/><circle cx="374" cy="30" r="4" fill="#7DE8E0"/>
+<text x="288" y="52" font-size="10" fill="#7DE8E0" style="color:#7DE8E0">game state</text><text x="288" y="72" font-size="11" fill="#F4F6FF" style="color:#F4F6FF">desk: searched</text>
+<circle cx="112" cy="176" r="30" fill="#14215E" stroke="#C9D4FF" stroke-width="2"/><text x="112" y="172" font-size="11" fill="#FFFFFF" text-anchor="middle" style="color:#FFFFFF">LLM</text><text x="112" y="186" font-size="11" fill="#FFFFFF" text-anchor="middle" style="color:#FFFFFF">agent</text>
+<path d="M222 146h56l10 10v40l-10 10h-56l-10-10v-40z" fill="#14215E" stroke="#C9D4FF" stroke-width="2"/><text x="250" y="174" font-size="11" fill="#FFFFFF" text-anchor="middle" style="color:#FFFFFF">rules</text><text x="250" y="188" font-size="11" fill="#FFFFFF" text-anchor="middle" style="color:#FFFFFF">engine</text>
+<path d="M92 84C92 110 100 130 104 146" stroke="#C9D4FF" stroke-width="1.6" fill="none" stroke-dasharray="4 4" marker-end="url(#ahb)"/>
+<path d="M142 176H210" stroke="#C9D4FF" stroke-width="1.6" fill="none" stroke-dasharray="4 4" marker-end="url(#ahb)"/>
+<path d="M276 146L316 92" stroke="#7DE8E0" stroke-width="1.8" fill="none" marker-end="url(#ahb)"/>
+<path d="M232 206C210 262 150 262 124 208" stroke="#FF6A4D" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<rect x="300" y="112" width="92" height="22" rx="5" fill="#7DE8E0"/><text x="309" y="127" font-size="11" fill="#0A1440" style="color:#0A1440">search(desk) ✓</text>
+<rect x="126" y="250" width="148" height="22" rx="5" fill="#FF6A4D"/><text x="134" y="265" font-size="11" fill="#0A1440" style="color:#0A1440">talk(cook) ✗ not here</text>
+</g>
+<circle class="tok ok" r="6"/><circle class="tok no" r="6"/>
+</svg></span><b>AI Investigation Game</b><em>LLM agent · 57 tests</em></a><a class="tile" href="#blueprintrag" data-proj="2" data-shape="tower"><span class="frame" style="--pc:var(--blue)"><svg class="iso" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" data-role="img" aria-label="Concept: an isometric floor plan. A question is asked and one room lights up with a source tag.">
+<rect width="400" height="300" fill="#1D3FE0"/><polygon points="196.0,132.0 348.4,220.0 245.5,279.4 93.1,191.4" fill="#2A4CF0" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.6"/><path d="M215.1 143.0L112.2 202.4M234.1 154.0L131.2 213.4M253.2 165.0L150.3 224.4M272.2 176.0L169.3 235.4M291.3 187.0L188.4 246.4M310.3 198.0L207.4 257.4M329.4 209.0L226.5 268.4M178.9 141.9L331.3 229.9M161.7 151.8L314.1 239.8M144.6 161.7L297.0 249.7M127.4 171.6L279.8 259.6M110.3 181.5L262.7 269.5" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="1"/><polygon class="lit" points="245.5,160.6 295.1,189.2 249.3,215.6 199.8,187.0" fill="#7DE8E0"/><polygon points="249.3,215.6 302.7,246.4 302.7,234.3 249.3,203.5" fill="#FFFFFF" fill-opacity=".10"/><path d="M249.3 203.5L302.7 234.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="203.6,202.4 291.3,253.0 291.3,240.9 203.6,190.3" fill="#FFFFFF" fill-opacity=".10"/><path d="M203.6 190.3L291.3 240.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="245.5,160.6 295.1,189.2 295.1,177.1 245.5,148.5" fill="#FFFFFF" fill-opacity=".10"/><path d="M245.5 148.5L295.1 177.1" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="295.1,189.2 249.3,215.6 249.3,203.5 295.1,177.1" fill="#FFFFFF" fill-opacity=".10"/><path d="M295.1 177.1L249.3 203.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="138.8,165.0 93.1,191.4 93.1,179.3 138.8,152.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M138.8 152.9L93.1 179.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="245.5,160.6 199.8,187.0 199.8,174.9 245.5,148.5" fill="#FFFFFF" fill-opacity=".10"/><path d="M245.5 148.5L199.8 174.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="295.1,189.2 348.4,220.0 348.4,207.9 295.1,177.1" fill="#FFFFFF" fill-opacity=".10"/><path d="M295.1 177.1L348.4 207.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="196.0,132.0 245.5,160.6 245.5,148.5 196.0,119.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M196.0 119.9L245.5 148.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="138.8,165.0 203.6,202.4 203.6,190.3 138.8,152.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M138.8 152.9L203.6 190.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="203.6,202.4 157.9,228.8 157.9,216.7 203.6,190.3" fill="#FFFFFF" fill-opacity=".10"/><path d="M203.6 190.3L157.9 216.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="196.0,132.0 150.3,158.4 150.3,146.3 196.0,119.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M196.0 119.9L150.3 146.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="199.8,187.0 249.3,215.6 249.3,203.5 199.8,174.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M199.8 174.9L249.3 203.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="157.9,228.8 245.5,279.4 245.5,267.3 157.9,216.7" fill="#FFFFFF" fill-opacity=".10"/><path d="M157.9 216.7L245.5 267.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="150.3,158.4 199.8,187.0 199.8,174.9 150.3,146.3" fill="#FFFFFF" fill-opacity=".10"/><path d="M150.3 146.3L199.8 174.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="93.1,191.4 157.9,228.8 157.9,216.7 93.1,179.3" fill="#FFFFFF" fill-opacity=".10"/><path d="M93.1 179.3L157.9 216.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="348.4,220.0 302.7,246.4 302.7,234.3 348.4,207.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M348.4 207.9L302.7 234.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="291.3,253.0 245.5,279.4 245.5,267.3 291.3,240.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M291.3 240.9L245.5 267.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><g class="src"><path d="M247.4 176.0L213.4 136.0" stroke="#7DE8E0" stroke-width="1.5"/><circle cx="247.4" cy="176.0" r="3.5" fill="#7DE8E0"/><rect x="123.4" y="114.0" width="102" height="22" rx="6" fill="#0A1440"/><text x="132.4" y="129.0" font-family="JetBrains Mono,monospace" font-size="11" fill="#7DE8E0" style="color:#7DE8E0">[1] floor plan</text></g>
+<g class="ask"><rect x="14" y="14" width="236" height="46" rx="10" fill="#F4F6FF"/><path d="M40 60l-6 12 16-12z" fill="#F4F6FF"/>
+<text font-family="Instrument Sans,system-ui,sans-serif" font-size="12.5" fill="#0A1440" style="color:#0A1440"><tspan x="26" y="33">Which rooms on floor 2 hold</tspan><tspan x="26" y="50">more than 30 people?</tspan></text></g>
+<rect x="318" y="262" width="68" height="24" rx="12" fill="#0A1440"/><text x="352" y="278" font-family="JetBrains Mono,monospace" font-size="11" fill="#C9D4FF" text-anchor="middle" style="color:#C9D4FF">Concept</text>
+</svg></span><b>BlueprintRAG</b><em>in progress</em></a></div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:0;border:2px solid var(--ink);width:max-content;max-width:100%}
+.tab{border:0;border-right:2px solid var(--ink);background:#FFFFFF;padding:10px 16px;border-radius:0;font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.tab:last-child{border-right:0}
+.tab:hover{background:var(--card)}
+.tab[aria-selected="true"]{background:var(--ink);color:#FFFFFF}
+html:not(.ready) .tabs{display:none}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;background:#FFFFFF;border-top:4px solid var(--ink);padding:22px 0 0;margin-top:-2px}
+html.ready .panel:not(.on){display:none}
+html:not(.ready) .panel{margin-bottom:18px}
+.demo{position:relative;aspect-ratio:4/3;border-radius:0;overflow:hidden;background:#0A1440;box-shadow:0 0 0 4px var(--pc)}
+.info{padding:0}
+.badge{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:0;background:none;color:var(--ink);margin-bottom:12px}
+.badge.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#0F9D58}
+.badge.wip::before{content:"";width:7px;height:7px;background:var(--coral)}
+.badge.course::before{content:"";width:7px;height:7px;background:#1FB5A8}
+.info h3{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.045em;line-height:.95;margin-bottom:12px}
+.line{font-size:16.5px;line-height:1.45;margin-bottom:18px;max-width:440px;padding-left:12px;border-left:3px solid var(--pc,var(--ink))}
+.stats{display:flex;gap:0;margin-bottom:18px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+#projects{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)}
+#projects .btn{border-radius:0}
+#projects h2{font-size:clamp(44px,5.6vw,80px);letter-spacing:-.05em;margin-bottom:18px}
+@media(max-width:860px){#projects{grid-template-columns:1fr}}
+@media(max-width:420px){.stat b{font-size:22px}.stat{padding-right:8px}.stat+.stat{padding-left:8px}.tab{padding:9px 10px;font-size:11.5px}}
+.stat{flex:1 1 0;padding:12px 14px 12px 0;border-right:1.5px solid var(--line)}
+.stat+.stat{padding-left:14px}.stat:last-child{border-right:0}
+.stat b{display:block;font:800 clamp(26px,2.6vw,38px)/1 var(--head);letter-spacing:-.04em}
+.stat span{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{font-family:var(--mono);font-size:12px;padding:4px 9px;border-radius:0;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.strip{position:absolute;inset:0;background:#0A1440;padding:9% 9% 16%;display:flex;flex-direction:column;align-items:center}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:3px;transform:rotate(-1.5deg);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.strip span{font-family:var(--mono);font-size:11px;color:#C9D4FF;margin-top:8px}
+/* cover motion, paused until .play */
+.tok{offset-rotate:0deg;animation:tok 4.2s cubic-bezier(.45,0,.3,1) infinite;animation-play-state:paused}
+.tok.ok{fill:#7DE8E0;offset-path:path("M92 84C92 110 100 130 104 146L112 176L210 176L250 176L316 92");animation-delay:-3.3s}
+.tok.no{fill:#FF6A4D;offset-path:path("M92 84C92 110 100 130 104 146L112 176L210 176L232 206C210 262 150 262 124 208");animation-delay:-3.6s;animation-duration:4.6s}
+@keyframes tok{0%{offset-distance:0%;opacity:0}6%{opacity:1}88%{offset-distance:100%;opacity:1}100%{offset-distance:100%;opacity:0}}
+.iso .lit{animation:lit 4s ease-in-out infinite;animation-play-state:paused;animation-delay:-3.4s}
+.iso .src{animation:fadein 4s ease-in-out infinite;animation-play-state:paused;animation-delay:-3.4s}
+.iso .ask{animation:ask 4s ease-in-out infinite;animation-play-state:paused;animation-delay:-3.4s}
+@keyframes lit{0%,30%{fill-opacity:0}45%,100%{fill-opacity:.95}}
+@keyframes fadein{0%,45%{opacity:0}60%,100%{opacity:1}}
+@keyframes ask{0%{opacity:0;transform:translateY(6px)}15%,100%{opacity:1;transform:none}}
+.play .tok,.play .lit,.play .src,.play .ask{animation-play-state:running}
+@media(max-width:1100px){.panel{grid-template-columns:1fr}.demo{max-width:440px}}
+</style>
+<section class="slide" id="projects" data-shape="crowd" aria-label="Projects">
+  <div class="col">
+    <h2>Projects</h2>
+    <div class="tabs" role="tablist" aria-label="Projects"><button class="tab" type="button" role="tab" id="tab-0" aria-controls="evac-sim" data-proj="0">EVAC SIM</button><button class="tab" type="button" role="tab" id="tab-1" aria-controls="investigation-game" data-proj="1">Investigation Game</button><button class="tab" type="button" role="tab" id="tab-2" aria-controls="blueprintrag" data-proj="2">BlueprintRAG</button><button class="tab" type="button" role="tab" id="tab-3" aria-controls="taylor-made" data-proj="3">Taylor-Made Events</button></div>
+    <article class="panel" id="evac-sim" role="tabpanel" aria-labelledby="tab-0" data-shape="crowd" data-i="0" style="--pc:var(--coral)">
+  <div class="demo"><img src="img/evac-cover.webp" srcset="img/evac-cover-sm.webp 334w, img/evac-cover.webp 667w" sizes="(max-width:860px) 92vw, 30vw" width="667" height="500" alt="EVAC SIM: 3D office floor, people moving through doorways to the green exits"/><canvas class="flow" aria-hidden="true"></canvas></div>
+  <div class="info">
+    <span class="badge live">Live</span>
+    <h3>EVAC SIM</h3>
+    <p class="line">A 3D crowd evacuation simulator that runs in the browser.</p>
+    <div class="stats"><div class="stat"><b>200</b><span>people</span></div><div class="stat"><b>25</b><span>tests pass</span></div><div class="stat"><b>Seeded</b><span>repeatable runs</span></div></div>
+    <div class="tags"><span>JavaScript</span><span>Three.js</span><span>Dijkstra</span><span>Simulation</span><span>Node tests</span></div>
+    <div class="row"><a class="btn main sm" href="https://evac-simulator.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a><a class="btn line sm" href="https://github.com/escnull/evac-simulator" target="_blank" rel="noopener">Code ↗</a></div>
+  </div>
+</article>
+<article class="panel" id="investigation-game" role="tabpanel" aria-labelledby="tab-1" data-shape="agent" data-i="1" style="--pc:var(--aqua)">
+  <div class="demo"><svg class="board" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" data-role="img" aria-label="Typed text goes to an LLM agent, then a rules gate. One action passes to the game state, another is rejected and sent back.">
+<defs><pattern id="dotga" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#2A3A80"/></pattern>
+<marker id="aha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#C9D4FF"/></marker></defs>
+<rect width="400" height="300" fill="#0A1440"/><rect width="400" height="300" fill="url(#dotga)"/>
+<g font-family="JetBrains Mono,monospace" style="color:#0A1440">
+<rect x="16" y="22" width="178" height="62" rx="8" fill="#F4F6FF"/><circle cx="30" cy="22" r="4" fill="#FF6A4D"/>
+<text x="28" y="42" font-size="10" fill="#3F4A7A" style="color:#3F4A7A">player types</text>
+<text x="28" y="60" font-size="12" fill="#0A1440" style="color:#0A1440">search the desk,</text><text x="28" y="75" font-size="12" fill="#0A1440" style="color:#0A1440">then talk to the cook</text>
+<rect x="276" y="30" width="110" height="58" rx="8" fill="none" stroke="#7DE8E0" stroke-width="2"/><circle cx="374" cy="30" r="4" fill="#7DE8E0"/>
+<text x="288" y="52" font-size="10" fill="#7DE8E0" style="color:#7DE8E0">game state</text><text x="288" y="72" font-size="11" fill="#F4F6FF" style="color:#F4F6FF">desk: searched</text>
+<circle cx="112" cy="176" r="30" fill="#14215E" stroke="#C9D4FF" stroke-width="2"/><text x="112" y="172" font-size="11" fill="#FFFFFF" text-anchor="middle" style="color:#FFFFFF">LLM</text><text x="112" y="186" font-size="11" fill="#FFFFFF" text-anchor="middle" style="color:#FFFFFF">agent</text>
+<path d="M222 146h56l10 10v40l-10 10h-56l-10-10v-40z" fill="#14215E" stroke="#C9D4FF" stroke-width="2"/><text x="250" y="174" font-size="11" fill="#FFFFFF" text-anchor="middle" style="color:#FFFFFF">rules</text><text x="250" y="188" font-size="11" fill="#FFFFFF" text-anchor="middle" style="color:#FFFFFF">engine</text>
+<path d="M92 84C92 110 100 130 104 146" stroke="#C9D4FF" stroke-width="1.6" fill="none" stroke-dasharray="4 4" marker-end="url(#aha)"/>
+<path d="M142 176H210" stroke="#C9D4FF" stroke-width="1.6" fill="none" stroke-dasharray="4 4" marker-end="url(#aha)"/>
+<path d="M276 146L316 92" stroke="#7DE8E0" stroke-width="1.8" fill="none" marker-end="url(#aha)"/>
+<path d="M232 206C210 262 150 262 124 208" stroke="#FF6A4D" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<rect x="300" y="112" width="92" height="22" rx="5" fill="#7DE8E0"/><text x="309" y="127" font-size="11" fill="#0A1440" style="color:#0A1440">search(desk) ✓</text>
+<rect x="126" y="250" width="148" height="22" rx="5" fill="#FF6A4D"/><text x="134" y="265" font-size="11" fill="#0A1440" style="color:#0A1440">talk(cook) ✗ not here</text>
+</g>
+<circle class="tok ok" r="6"/><circle class="tok no" r="6"/>
+</svg></div>
+  <div class="info">
+    <span class="badge course">Course project · EECS 3311</span>
+    <h3>AI Investigation Game</h3>
+    <p class="line">A detective game. An LLM turns typed text into actions, and a rules engine checks every move.</p>
+    <div class="stats"><div class="stat"><b>57</b><span>tests pass</span></div><div class="stat"><b>10</b><span>judged cases</span></div><div class="stat"><b>0</b><span>issues on retest, after 2 fixes</span></div></div>
+    <div class="tags"><span>Java</span><span>LLM agents</span><span>Guardrails</span><span>Docker</span><span>JUnit</span></div>
+    <div class="row"><a class="btn main sm" href="https://github.com/escnull/EECS3311-Project" target="_blank" rel="noopener">Code ↗</a></div>
+  </div>
+</article>
+<article class="panel" id="blueprintrag" role="tabpanel" aria-labelledby="tab-2" data-shape="tower" data-i="2" style="--pc:var(--blue)">
+  <div class="demo"><svg class="iso" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" data-role="img" aria-label="Concept: an isometric floor plan. A question is asked and one room lights up with a source tag.">
+<rect width="400" height="300" fill="#1D3FE0"/><polygon points="196.0,132.0 348.4,220.0 245.5,279.4 93.1,191.4" fill="#2A4CF0" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.6"/><path d="M215.1 143.0L112.2 202.4M234.1 154.0L131.2 213.4M253.2 165.0L150.3 224.4M272.2 176.0L169.3 235.4M291.3 187.0L188.4 246.4M310.3 198.0L207.4 257.4M329.4 209.0L226.5 268.4M178.9 141.9L331.3 229.9M161.7 151.8L314.1 239.8M144.6 161.7L297.0 249.7M127.4 171.6L279.8 259.6M110.3 181.5L262.7 269.5" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="1"/><polygon class="lit" points="245.5,160.6 295.1,189.2 249.3,215.6 199.8,187.0" fill="#7DE8E0"/><polygon points="249.3,215.6 302.7,246.4 302.7,234.3 249.3,203.5" fill="#FFFFFF" fill-opacity=".10"/><path d="M249.3 203.5L302.7 234.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="203.6,202.4 291.3,253.0 291.3,240.9 203.6,190.3" fill="#FFFFFF" fill-opacity=".10"/><path d="M203.6 190.3L291.3 240.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="245.5,160.6 295.1,189.2 295.1,177.1 245.5,148.5" fill="#FFFFFF" fill-opacity=".10"/><path d="M245.5 148.5L295.1 177.1" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="295.1,189.2 249.3,215.6 249.3,203.5 295.1,177.1" fill="#FFFFFF" fill-opacity=".10"/><path d="M295.1 177.1L249.3 203.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="138.8,165.0 93.1,191.4 93.1,179.3 138.8,152.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M138.8 152.9L93.1 179.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="245.5,160.6 199.8,187.0 199.8,174.9 245.5,148.5" fill="#FFFFFF" fill-opacity=".10"/><path d="M245.5 148.5L199.8 174.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="295.1,189.2 348.4,220.0 348.4,207.9 295.1,177.1" fill="#FFFFFF" fill-opacity=".10"/><path d="M295.1 177.1L348.4 207.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="196.0,132.0 245.5,160.6 245.5,148.5 196.0,119.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M196.0 119.9L245.5 148.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="138.8,165.0 203.6,202.4 203.6,190.3 138.8,152.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M138.8 152.9L203.6 190.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="203.6,202.4 157.9,228.8 157.9,216.7 203.6,190.3" fill="#FFFFFF" fill-opacity=".10"/><path d="M203.6 190.3L157.9 216.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="196.0,132.0 150.3,158.4 150.3,146.3 196.0,119.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M196.0 119.9L150.3 146.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="199.8,187.0 249.3,215.6 249.3,203.5 199.8,174.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M199.8 174.9L249.3 203.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="157.9,228.8 245.5,279.4 245.5,267.3 157.9,216.7" fill="#FFFFFF" fill-opacity=".10"/><path d="M157.9 216.7L245.5 267.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="150.3,158.4 199.8,187.0 199.8,174.9 150.3,146.3" fill="#FFFFFF" fill-opacity=".10"/><path d="M150.3 146.3L199.8 174.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="93.1,191.4 157.9,228.8 157.9,216.7 93.1,179.3" fill="#FFFFFF" fill-opacity=".10"/><path d="M93.1 179.3L157.9 216.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="348.4,220.0 302.7,246.4 302.7,234.3 348.4,207.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M348.4 207.9L302.7 234.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><polygon points="291.3,253.0 245.5,279.4 245.5,267.3 291.3,240.9" fill="#FFFFFF" fill-opacity=".10"/><path d="M291.3 240.9L245.5 267.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/><g class="src"><path d="M247.4 176.0L213.4 136.0" stroke="#7DE8E0" stroke-width="1.5"/><circle cx="247.4" cy="176.0" r="3.5" fill="#7DE8E0"/><rect x="123.4" y="114.0" width="102" height="22" rx="6" fill="#0A1440"/><text x="132.4" y="129.0" font-family="JetBrains Mono,monospace" font-size="11" fill="#7DE8E0" style="color:#7DE8E0">[1] floor plan</text></g>
+<g class="ask"><rect x="14" y="14" width="236" height="46" rx="10" fill="#F4F6FF"/><path d="M40 60l-6 12 16-12z" fill="#F4F6FF"/>
+<text font-family="Instrument Sans,system-ui,sans-serif" font-size="12.5" fill="#0A1440" style="color:#0A1440"><tspan x="26" y="33">Which rooms on floor 2 hold</tspan><tspan x="26" y="50">more than 30 people?</tspan></text></g>
+<rect x="318" y="262" width="68" height="24" rx="12" fill="#0A1440"/><text x="352" y="278" font-family="JetBrains Mono,monospace" font-size="11" fill="#C9D4FF" text-anchor="middle" style="color:#C9D4FF">Concept</text>
+</svg></div>
+  <div class="info">
+    <span class="badge wip">In progress</span>
+    <h3>BlueprintRAG</h3>
+    <p class="line">Ask a building a question. The matching rooms will light up in 3D, with sources.</p>
+    <div class="stats"><div class="stat"><b>RAG + 3D</b><span>concept</span></div></div>
+    <div class="tags"><span>RAG</span><span>Vector search</span><span>LLM</span><span>Three.js</span></div>
+    
+  </div>
+</article>
+<article class="panel" id="taylor-made" role="tabpanel" aria-labelledby="tab-3" data-shape="camera" data-i="3" style="--pc:#0A1440">
+  <div class="demo"><div class="strip"><img src="img/taylor-made.webp" width="640" height="442" loading="lazy" decoding="async" alt="Taylor-Made Events website, pricing section"/><span>taylor-madeevents.com</span></div></div>
+  <div class="info">
+    <span class="badge live">Live site</span>
+    <h3>Taylor-Made Events</h3>
+    <p class="line">Website for my photo booth rental business in Windsor.</p>
+    <div class="stats"><div class="stat"><b>Live</b><span>booking site</span></div></div>
+    <div class="tags"><span>HTML</span><span>CSS</span><span>WordPress</span></div>
+    <div class="row"><a class="btn main sm" href="https://www.taylor-madeevents.com/" target="_blank" rel="noopener">Site ↗</a><a class="btn line sm" href="https://github.com/escnull/TMsite" target="_blank" rel="noopener">Code ↗</a></div>
+  </div>
+</article>
+  </div>
+  <div class="stage"></div>
+</section>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:680px}
+.grp{background:var(--card);border-radius:18px;padding:16px 18px}
+.grp h3{font-size:19px;margin-bottom:10px}
+.grp ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.grp li{font-size:14.5px;font-weight:500;padding:4px 10px;border-radius:8px;background:#FFFFFF}
+.used{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.used a{font-family:var(--body);font-size:13px;font-weight:600;color:var(--blue);text-decoration:none;padding:3px 9px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor}
+.used a:hover{background:var(--blue);color:#FFFFFF}
+@media(max-width:640px){.groups{grid-template-columns:1fr}}
+</style>
+<section class="slide" id="skills" data-shape="skills" aria-label="Skills">
+  <div class="col">
+    <h2>Skills</h2>
+    <div class="groups">
+      <div class="grp"><h3>AI and LLM systems</h3><ul><li>Agents</li><li>Prompt design</li><li>Output validation</li><li>Evaluation</li></ul><p class="used">used in <a href="#investigation-game" data-proj="1">Investigation Game</a></p></div>
+      <div class="grp"><h3>Simulation and algorithms</h3><ul><li>Pathfinding</li><li>Seeded simulation</li><li>Testing</li></ul><p class="used">used in <a href="#evac-sim" data-proj="0">EVAC SIM</a></p></div>
+      <div class="grp"><h3>Languages</h3><ul><li>Python</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>C / C++</li><li>SQL</li></ul><p class="used">used in <a href="#investigation-game" data-proj="1">Investigation Game</a><a href="#evac-sim" data-proj="0">EVAC SIM</a></p></div>
+      <div class="grp"><h3>Web and tools</h3><ul><li>React</li><li>Next.js</li><li>Three.js</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li><li>Git</li><li>Linux</li></ul><p class="used">used in <a href="#evac-sim" data-proj="0">EVAC SIM</a><a href="#taylor-made" data-proj="3">Taylor-Made</a></p></div>
+    </div>
+  </div>
+  <div class="stage"></div>
+</section>
+
+<style>
+.bio{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:600px;margin-bottom:18px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px;margin-bottom:22px}
+.facts div{background:var(--card);border-radius:14px;padding:10px 12px}
+.facts dt{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.facts dd{font-weight:600;font-size:15px}
+.exp{list-style:none;display:grid;gap:8px;max-width:640px;margin-bottom:10px}
+.exp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.exp b{font:800 18px var(--head);letter-spacing:-.02em}
+.exp small{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.exp span{grid-column:1/-1;font-size:14.5px;color:var(--mute)}
+.also{font-size:14.5px;color:var(--mute)}
+.also b{color:var(--ink);font-weight:600}
+.h3s{font:800 15px var(--head);letter-spacing:-.01em;margin-bottom:8px}
+@media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="slide" id="about" data-shape="nn" aria-label="About">
+  <div class="col">
+    <h2>About</h2>
+    <p class="bio">I'm a Computer Science student at York University in Toronto. I like building systems I can run, measure and improve: simulations, LLM agents and tools people use in a browser.</p>
+    <dl class="facts"><div><dt>Degree</dt><dd>Computer Science</dd></div><div><dt>School</dt><dd>York University</dd></div><div><dt>Graduating</dt><dd>2028</dd></div><div><dt>Based in</dt><dd>Toronto</dd></div></dl>
+  </div>
+  <div class="stage"></div>
+</section>
+</main>
+
+<style>
+.nav{position:fixed;right:clamp(16px,3.5vw,44px);bottom:22px;z-index:30;display:flex;align-items:center;gap:12px}
+.count{font:500 13px var(--mono);color:var(--mute)}
+.nav button{width:48px;height:48px;border-radius:50%;border:0;background:#FFFFFF;box-shadow:var(--sh);font-size:19px;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.nav button:hover{background:var(--ink);color:#FFFFFF}
+.nav button:disabled{opacity:.35;cursor:default;background:#FFFFFF;color:var(--ink)}
+html:not(.ready) .nav{display:none}
+@media(max-width:860px){.nav{left:0;right:0;bottom:0;justify-content:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -1px 0 var(--line)}.nav button{width:42px;height:42px}}
+</style>
+<div class="nav" aria-label="Slide controls"><span class="count" id="count" aria-live="polite">1 / 4</span><button id="prev" type="button" aria-label="Previous section">←</button><button id="next" type="button" aria-label="Next section">→</button></div>
+<script type="module" src="js/main.js" onerror="document.documentElement.classList.remove('deck')"></script>
+</body>
+</html>
