@@ -163,14 +163,21 @@ html.deck .slide.on,html.deck:not(.ready) #home{opacity:1;visibility:visible;tra
 </section>
 
 <style>
-.tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:0;border:2px solid var(--ink);width:max-content;max-width:100%}
-.tab{border:0;border-right:2px solid var(--ink);background:#FFFFFF;padding:10px 16px;border-radius:0;font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.tabs{position:relative;display:flex;flex-wrap:wrap;gap:0;margin-bottom:0;border:2px solid var(--ink);width:max-content;max-width:100%}
+.tabs .ind{position:absolute;left:0;top:0;width:0;height:0;background:var(--ink);transition:left .38s cubic-bezier(.2,.8,.2,1),top .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1),height .38s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tab{position:relative;z-index:1;border:0;border-right:2px solid var(--ink);background:transparent;padding:10px 16px;border-radius:0;font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
 .tab:last-child{border-right:0}
-.tab:hover{background:var(--card)}
-.tab[aria-selected="true"]{background:var(--ink);color:#FFFFFF}
+.tab:hover:not([aria-selected="true"]){background:var(--card)}
+.tab[aria-selected="true"]{color:#FFFFFF;transition:color .25s .08s}
+html:not(.ready) .tab[aria-selected="true"]{background:var(--ink)}
 html:not(.ready) .tabs{display:none}
 .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;background:#FFFFFF;border-top:4px solid var(--ink);padding:22px 0 0;margin-top:-2px}
-html.ready .panel:not(.on){display:none}
+.panels{display:grid}
+html.ready .panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .28s ease,transform .4s ease,visibility 0s .4s}
+html.ready .panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .42s ease .08s,transform .55s cubic-bezier(.2,.8,.2,1) .08s,visibility 0s}
+html.ready .panel .info>*{transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
+html.ready .panel:not(.on) .info>*{transform:translateY(8px);opacity:0}
+html.ready .panel.on .info>:nth-child(2){transition-delay:.05s}html.ready .panel.on .info>:nth-child(3){transition-delay:.1s}html.ready .panel.on .info>:nth-child(4){transition-delay:.15s}html.ready .panel.on .info>:nth-child(5){transition-delay:.2s}html.ready .panel.on .info>:nth-child(6){transition-delay:.25s}
 html:not(.ready) .panel{margin-bottom:18px}
 .demo{position:relative;aspect-ratio:4/3;border-radius:0;overflow:hidden;background:#0A1440;box-shadow:0 0 0 4px var(--pc)}
 .info{padding:0}
@@ -212,8 +219,9 @@ html:not(.ready) .panel{margin-bottom:18px}
 <section class="slide" id="projects" data-shape="crowd" aria-label="Projects">
   <div class="col">
     <h2>Projects</h2>
-    <div class="tabs" role="tablist" aria-label="Projects"><button class="tab" type="button" role="tab" id="tab-0" aria-controls="evac-sim" data-proj="0">EVAC SIM</button><button class="tab" type="button" role="tab" id="tab-1" aria-controls="investigation-game" data-proj="1">Investigation Game</button><button class="tab" type="button" role="tab" id="tab-2" aria-controls="blueprintrag" data-proj="2">BlueprintRAG</button><button class="tab" type="button" role="tab" id="tab-3" aria-controls="taylor-made" data-proj="3">Taylor-Made Events</button></div>
-    <article class="panel" id="evac-sim" role="tabpanel" aria-labelledby="tab-0" data-shape="crowd" data-i="0" style="--pc:var(--coral)">
+    <div class="tabs" role="tablist" aria-label="Projects"><span class="ind" aria-hidden="true"></span><button class="tab" type="button" role="tab" id="tab-0" aria-controls="evac-sim" data-proj="0">EVAC SIM</button><button class="tab" type="button" role="tab" id="tab-1" aria-controls="investigation-game" data-proj="1">Investigation Game</button><button class="tab" type="button" role="tab" id="tab-2" aria-controls="blueprintrag" data-proj="2">BlueprintRAG</button><button class="tab" type="button" role="tab" id="tab-3" aria-controls="taylor-made" data-proj="3">Taylor-Made Events</button></div>
+    <div class="panels">
+<article class="panel" id="evac-sim" role="tabpanel" aria-labelledby="tab-0" data-shape="crowd" data-i="0" style="--pc:var(--coral)">
   <div class="demo"><img src="img/evac-cover.webp" srcset="img/evac-cover-sm.webp 334w, img/evac-cover.webp 667w" sizes="(max-width:860px) 92vw, 30vw" width="667" height="500" alt="EVAC SIM: 3D office floor, people moving through doorways to the green exits"/><canvas class="flow" aria-hidden="true"></canvas></div>
   <div class="info">
     <span class="badge live">Live</span>
@@ -282,6 +290,7 @@ html:not(.ready) .panel{margin-bottom:18px}
     <div class="row"><a class="btn main sm" href="https://www.taylor-madeevents.com/" target="_blank" rel="noopener">Site ↗</a><a class="btn line sm" href="https://github.com/escnull/TMsite" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
 </article>
+</div>
   </div>
   <div class="stage"></div>
 </section>

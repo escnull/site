@@ -35,10 +35,18 @@ function go(i, force) {
   emit();
 }
 
+// sliding highlight behind the selected tab
+const ind = document.querySelector('.tabs .ind');
+function moveInd() { const t = tabs[sel]; if (!ind || !t) return;
+  ind.style.left = t.offsetLeft + 'px'; ind.style.top = t.offsetTop + 'px'; ind.style.width = t.offsetWidth + 'px'; ind.style.height = t.offsetHeight + 'px'; }
+addEventListener('resize', moveInd);
+if (document.fonts) document.fonts.ready.then(moveInd);
+
 function pick(k, focus) {
   sel = k;
   tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === k ? 'true' : 'false'); t.tabIndex = j === k ? 0 : -1; });
-  panels.forEach((p, j) => p.classList.toggle('on', j === k));
+  panels.forEach((p, j) => { p.classList.toggle('on', j === k); p.inert = j !== k; });
+  moveInd();
   if (focus) tabs[k].focus();
   playPanel();
   if (cur === 1) emit();
