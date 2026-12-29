@@ -186,16 +186,38 @@ html:not(.ready) .panel{margin-bottom:18px}
 .badge.wip::before{content:"";width:7px;height:7px;background:var(--coral)}
 .badge.course::before{content:"";width:7px;height:7px;background:#1FB5A8}
 .info h3{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.045em;line-height:.95;margin-bottom:12px}
-.line{font-size:16.5px;line-height:1.45;margin-bottom:18px;max-width:440px;padding-left:12px;border-left:3px solid var(--pc,var(--ink))}
+.desc{font-size:16.5px;line-height:1.45;margin-bottom:18px;max-width:440px;padding-left:12px;border-left:3px solid var(--pc,var(--ink))}
 .stats{display:flex;gap:0;margin-bottom:18px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
-#projects{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)}
+#projects{grid-template-columns:minmax(0,1.65fr) minmax(0,.62fr);max-width:none}
+html.deck #projects{padding-left:clamp(16px,3.5vw,44px);padding-right:clamp(16px,3.5vw,44px)}
+#projects .panel{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(22px,2.4vw,40px)}
+#projects .desc{font-size:clamp(16.5px,1.1vw,19px)}
+@media(min-width:1600px){#projects .info h3{font-size:clamp(46px,3.2vw,60px)}#projects .stat b{font-size:clamp(34px,2vw,40px)}}
+@media(max-width:1100px){#projects .panel{grid-template-columns:1fr}}
 #projects .btn{border-radius:0}
+/* project links: big, clear, inviting */
+.gos{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px;font:700 16px var(--body);text-decoration:none;border:2px solid var(--ink);transition:background-color .18s,color .18s,transform .18s,box-shadow .18s}
+.go svg{width:18px;height:18px;flex:none}
+.go .arr{width:15px;height:15px;transition:transform .2s}
+.go.main{background:var(--ink);color:#FFFFFF;box-shadow:4px 4px 0 var(--pc)}
+.go.main:hover{background:var(--blue);border-color:var(--blue);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pc)}
+.go.alt{background:#FFFFFF;color:var(--ink)}
+.go.alt:hover{background:var(--ink);color:#FFFFFF}
+.go:hover .arr{transform:translate(3px,-3px)}
+a.demo{display:block;text-decoration:none;cursor:pointer}
+a.demo .open{position:absolute;right:10px;bottom:10px;z-index:2;font:600 12.5px var(--mono);background:#FFFFFF;color:var(--ink);padding:7px 11px;border:2px solid var(--ink);transition:background-color .18s,color .18s,transform .18s}
+a.demo:hover .open,a.demo:focus-visible .open{background:var(--ink);color:#FFFFFF;transform:translateY(-2px)}
+a.demo>img{transition:transform .5s}
+a.demo:hover>img{transform:scale(1.03)}
+@media(max-width:420px){.go{min-height:50px;padding:0 16px;font-size:15px}}
+
 #projects h2{font-size:clamp(44px,5.6vw,80px);letter-spacing:-.05em;margin-bottom:18px}
 @media(max-width:860px){#projects{grid-template-columns:1fr}}
 @media(max-width:420px){.stat b{font-size:22px}.stat{padding-right:8px}.stat+.stat{padding-left:8px}.tab{padding:9px 10px;font-size:11.5px}}
 .stat{flex:1 1 0;padding:12px 14px 12px 0;border-right:1.5px solid var(--line)}
 .stat+.stat{padding-left:14px}.stat:last-child{border-right:0}
-.stat b{display:block;font:800 clamp(26px,2.6vw,38px)/1 var(--head);letter-spacing:-.04em}
+.stat b{display:block;font:800 clamp(22px,1.9vw,36px)/1 var(--head);letter-spacing:-.04em;white-space:nowrap}
 .stat span{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-top:6px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .tags span{font-family:var(--mono);font-size:12px;padding:4px 9px;border-radius:0;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
@@ -222,18 +244,18 @@ html:not(.ready) .panel{margin-bottom:18px}
     <div class="tabs" role="tablist" aria-label="Projects"><span class="ind" aria-hidden="true"></span><button class="tab" type="button" role="tab" id="tab-0" aria-controls="evac-sim" data-proj="0">EVAC SIM</button><button class="tab" type="button" role="tab" id="tab-1" aria-controls="investigation-game" data-proj="1">Investigation Game</button><button class="tab" type="button" role="tab" id="tab-2" aria-controls="blueprintrag" data-proj="2">BlueprintRAG</button><button class="tab" type="button" role="tab" id="tab-3" aria-controls="taylor-made" data-proj="3">Taylor-Made Events</button></div>
     <div class="panels">
 <article class="panel" id="evac-sim" role="tabpanel" aria-labelledby="tab-0" data-shape="crowd" data-i="0" style="--pc:var(--coral)">
-  <div class="demo"><img src="img/evac-cover.webp" srcset="img/evac-cover-sm.webp 334w, img/evac-cover.webp 667w" sizes="(max-width:860px) 92vw, 30vw" width="667" height="500" alt="EVAC SIM: 3D office floor, people moving through doorways to the green exits"/><canvas class="flow" aria-hidden="true"></canvas></div>
+  <a class="demo" href="https://evac-simulator.vercel.app/" target="_blank" rel="noopener" aria-label="Open live demo: evac sim"><img src="img/evac-cover.webp" srcset="img/evac-cover-sm.webp 334w, img/evac-cover.webp 667w" sizes="(max-width:860px) 92vw, 30vw" width="667" height="500" alt="EVAC SIM: 3D office floor, people moving through doorways to the green exits"/><canvas class="flow" aria-hidden="true"></canvas><span class="open">Open live demo ↗</span></a>
   <div class="info">
     <span class="badge live">Live</span>
     <h3>EVAC SIM</h3>
-    <p class="line">A 3D crowd evacuation simulator that runs in the browser.</p>
+    <p class="desc">A 3D crowd evacuation simulator that runs in the browser.</p>
+    <div class="gos"><a class="go main" href="https://evac-simulator.vercel.app/" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><span>Try the live demo</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M8 5h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a><a class="go alt" href="https://github.com/escnull/evac-simulator" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span>View the code</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M8 5h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a></div>
     <div class="stats"><div class="stat"><b>200</b><span>people</span></div><div class="stat"><b>25</b><span>tests pass</span></div><div class="stat"><b>Seeded</b><span>repeatable runs</span></div></div>
-    <div class="tags"><span>JavaScript</span><span>Three.js</span><span>Dijkstra</span><span>Simulation</span><span>Node tests</span></div>
-    <div class="row"><a class="btn main sm" href="https://evac-simulator.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a><a class="btn line sm" href="https://github.com/escnull/evac-simulator" target="_blank" rel="noopener">Code ↗</a></div>
+    <div class="tags"><span>JavaScript</span><span>Three.js</span><span>Simulation</span><span>Node tests</span></div>
   </div>
 </article>
 <article class="panel" id="investigation-game" role="tabpanel" aria-labelledby="tab-1" data-shape="agent" data-i="1" style="--pc:var(--aqua)">
-  <div class="demo"><svg class="board" viewBox="0 0 400 300" aria-hidden="true" focusable="false" data-role="img" aria-label="Typed text goes to an LLM agent, then a rules gate. One action passes to the game state, another is rejected and sent back.">
+  <a class="demo" href="https://github.com/escnull/EECS3311-Project" target="_blank" rel="noopener" aria-label="Open on GitHub: investigation game"><svg class="board" viewBox="0 0 400 300" aria-hidden="true" focusable="false" data-role="img" aria-label="Typed text goes to an LLM agent, then a rules gate. One action passes to the game state, another is rejected and sent back.">
 <defs><pattern id="dotga" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#2A3A80"/></pattern>
 <marker id="aha" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#C9D4FF"/></marker></defs>
 <rect width="400" height="300" fill="#0A1440"/><rect width="400" height="300" fill="url(#dotga)"/>
@@ -253,14 +275,14 @@ html:not(.ready) .panel{margin-bottom:18px}
 <rect x="126" y="250" width="148" height="22" rx="5" fill="#FF6A4D"/><text x="134" y="265" font-size="11" fill="#0A1440" style="color:#0A1440">talk(cook) ✗ not here</text>
 </g>
 <circle class="tok ok" r="6"/><circle class="tok no" r="6"/>
-</svg></div>
+</svg><span class="open">Open on GitHub ↗</span></a>
   <div class="info">
     <span class="badge course">Course project · EECS 3311</span>
     <h3>AI Investigation Game</h3>
-    <p class="line">A detective game. An LLM turns typed text into actions, and a rules engine checks every move.</p>
+    <p class="desc">A detective game. An LLM turns typed text into actions, and a rules engine checks every move.</p>
+    <div class="gos"><a class="go main" href="https://github.com/escnull/EECS3311-Project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span>View the code</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M8 5h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a></div>
     <div class="stats"><div class="stat"><b>57</b><span>tests pass</span></div><div class="stat"><b>10</b><span>judged cases</span></div><div class="stat"><b>0</b><span>issues on retest, after 2 fixes</span></div></div>
     <div class="tags"><span>Java</span><span>LLM agents</span><span>Guardrails</span><span>Docker</span><span>JUnit</span></div>
-    <div class="row"><a class="btn main sm" href="https://github.com/escnull/EECS3311-Project" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
 </article>
 <article class="panel" id="blueprintrag" role="tabpanel" aria-labelledby="tab-2" data-shape="tower" data-i="2" style="--pc:var(--blue)">
@@ -273,21 +295,21 @@ html:not(.ready) .panel{margin-bottom:18px}
   <div class="info">
     <span class="badge wip">In progress</span>
     <h3>BlueprintRAG</h3>
-    <p class="line">Upload building documents, ask a question, and get a cited answer with the matching rooms lit up in 3D.</p>
+    <p class="desc">Upload building documents, ask a question, and get a cited answer with the matching rooms lit up in 3D.</p>
     <div class="stats"><div class="stat"><b>RAG + 3D</b><span>concept</span></div></div>
     <div class="tags"><span>RAG</span><span>Vector search</span><span>LLM</span><span>Three.js</span></div>
     
   </div>
 </article>
 <article class="panel" id="taylor-made" role="tabpanel" aria-labelledby="tab-3" data-shape="camera" data-i="3" style="--pc:#0A1440">
-  <div class="demo"><div class="strip"><img src="img/taylor-made.webp" width="640" height="442" loading="lazy" decoding="async" alt="Taylor-Made Events website, pricing section"/><span>taylor-madeevents.com</span></div></div>
+  <a class="demo" href="https://www.taylor-madeevents.com/" target="_blank" rel="noopener" aria-label="Visit the site: taylor made"><div class="strip"><img src="img/taylor-made.webp" width="640" height="442" loading="lazy" decoding="async" alt="Taylor-Made Events website, pricing section"/><span>taylor-madeevents.com</span></div><span class="open">Visit the site ↗</span></a>
   <div class="info">
     <span class="badge live">Live site</span>
     <h3>Taylor-Made Events</h3>
-    <p class="line">Website for a photo booth rental business in Windsor.</p>
+    <p class="desc">Website for a photo booth rental business in Windsor.</p>
+    <div class="gos"><a class="go main" href="https://www.taylor-madeevents.com/" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10h15M10 2.5c2.6 2.8 2.6 12.2 0 15M10 2.5c-2.6 2.8-2.6 12.2 0 15" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Visit the site</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M8 5h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a><a class="go alt" href="https://github.com/escnull/TMsite" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span>View the code</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M8 5h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a></div>
     <div class="stats"><div class="stat"><b>Live</b><span>booking site</span></div></div>
     <div class="tags"><span>HTML</span><span>CSS</span><span>WordPress</span></div>
-    <div class="row"><a class="btn main sm" href="https://www.taylor-madeevents.com/" target="_blank" rel="noopener">Site ↗</a><a class="btn line sm" href="https://github.com/escnull/TMsite" target="_blank" rel="noopener">Code ↗</a></div>
   </div>
 </article>
 </div>
